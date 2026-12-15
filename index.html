@@ -161,6 +161,9 @@
             line-height: 1em;
         }
 
+        /* PAGE BACKGROUND = THE FOOTER'S COLOR (bgrepeat-footer.png is solid #2c2b27), SO NO WHITE SHOWS BELOW THE FOOTER */
+        html { background-color: #2c2b27; }
+
         #footer a { color: silver !important; font-weight: normal; }
         #footer a:visited { color: silver !important; }
     </style>
@@ -297,6 +300,9 @@
                         .weOffset();
                     $('#footer').css('top', elementOffset.top + $(".innerDivb p:last").outerHeight() +60)  
             }
+
+            // END THE WHITE BODY WHERE THE FOOTER STARTS, SO THE MIDDLE STAYS WHITE AND NOTHING WHITE SHOWS BELOW THE FOOTER
+            $('body').css({'min-height': 0, 'height': parseFloat($('#footer').css('top'))})
 
         }, 100)
         
